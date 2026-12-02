@@ -257,8 +257,8 @@ a{color:#0b4fd6}
 .thumb.sel span{border-color:#316ac5;box-shadow:inset 0 0 0 2px #316ac5}
 .thumb.sel b{background:#316ac5;color:#fff;padding:0 3px}
 .pv{flex:1;display:flex;flex-direction:column;overflow:hidden}
-.pvimg{flex:1;display:grid;place-items:center;background:#fff;padding:10px;overflow:hidden;border-bottom:1px solid #d5d2c0}
-.pvimg img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:2px 2px 6px rgba(0,0,0,.25)}
+.pvimg{flex:1;min-height:0;position:relative;background:#fff;overflow:hidden;border-bottom:1px solid #d5d2c0}
+.pvimg img{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);object-fit:contain;filter:drop-shadow(2px 2px 4px rgba(0,0,0,.25))}
 .pvbar{display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 8px;background:linear-gradient(#fbfbf8,#e3e0d1)}
 .pvcap{margin-left:10px;color:#333}
 /* volume */
