@@ -248,6 +248,19 @@ a{color:#0b4fd6}
 .casehead h3{margin:0;font:bold 16px Tahoma,"Noto Sans",sans-serif}
 .casehead small{color:#666;font-size:11px}
 .case .shot{height:140px;margin-top:6px}
+/* gallery + viewer */
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px 10px;margin-top:8px}
+.thumb{display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px;border:1px solid transparent;background:none;cursor:default}
+.thumb span{width:100%;aspect-ratio:4/3;display:grid;place-items:center;background:#fff;border:1px solid #d5d2c0;box-shadow:inset 0 0 0 3px #fff}
+.thumb img{max-width:100%;max-height:100%;display:block}
+.thumb b{font-weight:normal;font-size:11px}
+.thumb.sel span{border-color:#316ac5;box-shadow:inset 0 0 0 2px #316ac5}
+.thumb.sel b{background:#316ac5;color:#fff;padding:0 3px}
+.pv{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.pvimg{flex:1;display:grid;place-items:center;background:#fff;padding:10px;overflow:hidden;border-bottom:1px solid #d5d2c0}
+.pvimg img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:2px 2px 6px rgba(0,0,0,.25)}
+.pvbar{display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 8px;background:linear-gradient(#fbfbf8,#e3e0d1)}
+.pvcap{margin-left:10px;color:#333}
 /* volume */
 #spk{border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
 #spk .w2{opacity:0}
@@ -409,6 +422,8 @@ up:'<path d="M2 10a2 2 0 0 1 2-2h7l3 3h14v16.5H2z" fill="url(#gFf)" stroke="#b88
 search:'<path d="M19 19l8.5 8.5" stroke="#5a3a14" stroke-width="5" stroke-linecap="round"/><path d="M19 19l8.5 8.5" stroke="#c48a3c" stroke-width="3" stroke-linecap="round"/><circle cx="12.5" cy="12.5" r="8.5" fill="url(#gGl)" stroke="#2a5aa8" stroke-width="2.4"/><path d="M8 11a5 5 0 0 1 5-5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
 views:'<rect x="3" y="5" width="26" height="22" rx="1" fill="url(#gPa)" stroke="#4a6fb0" stroke-width=".9"/><rect x="6" y="9" width="6" height="5" fill="url(#gBl)"/><rect x="6" y="17" width="6" height="5" fill="url(#gYe)"/><path d="M15 11.5h11M15 19.5h11" stroke="#555" stroke-width="1.4"/>',
 go:'<rect x="3" y="3" width="26" height="26" rx="3" fill="url(#gGr)" stroke="#1f6e29" stroke-width=".9"/><path d="M4.5 10c5-4 18-4 23 0V5.5a1.5 1.5 0 0 0-1.5-1.5H6a1.5 1.5 0 0 0-1.5 1.5z" fill="#fff" opacity=".35"/><path d="M8 16h14M17 10l6 6-6 6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+pic:'<rect x="3" y="5" width="26" height="22" rx="1.5" fill="url(#gPa)" stroke="#4a6fb0" stroke-width=".9"/><rect x="6" y="8" width="20" height="14" fill="url(#gBl)"/><path d="M6 22l6-7 4 4 3-3 7 6z" fill="url(#gGr)"/><circle cx="21" cy="12" r="2.2" fill="url(#gYe)"/>',
+fwd2:'<circle cx="16" cy="16" r="13.5" fill="url(#gGrO)" stroke="#1f6e29" stroke-width=".9"/><ellipse cx="16" cy="9" rx="8.5" ry="4.5" fill="#fff" opacity=".4"/><path d="M14 9l7 7-7 7" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
 sun:'<circle cx="16" cy="16" r="7.5" fill="url(#gYe)" stroke="#b07a00" stroke-width=".8"/><circle cx="14" cy="13.5" r="2.5" fill="#fff" opacity=".6"/><g stroke="#ffb400" stroke-width="2.4" stroke-linecap="round"><path d="M16 2v4M16 26v4M2 16h4M26 16h4M6 6l3 3M23 23l3 3M26 6l-3 3M9 23l-3 3"/></g>'
 };
 const ic=(n,s=32)=>`<svg width="${s}" height="${s}" viewBox="0 0 32 32" aria-hidden="true">${ICON[n]||''}</svg>`;
@@ -431,17 +446,22 @@ const WEB3FORMS_KEY='85f4e265-5a53-45de-be09-4e0133de53e1';
 const EMAIL='hamishjrbowen@outlook.com',LINKEDIN='https://www.linkedin.com/in/hamish-bowen',PORTFOLIO='https://hamishbowen.framer.website',RESUME_LINK='https://canva.link/d8lga31nd4paznf';
 const PRIVATE_NOTE='This is commercially sensitive work for my current employer, so it stays off the public internet. Happy to walk you through the full case study on request.';
 const WORK=[
- {k:'yarck',g:'Client work',t:'The Yarck Hotel',d:'Freelance · Web design, UX/UI, branding',brief:'Designed and built a refreshed website for the Yarck Hotel. The aim was a site that looks better and stays genuinely useful for visitors, while reflecting the pub\'s brand and its understated charm.',live:'https://yarck-hotel.com.au'},
+ {k:'yarck',g:'Client work',t:'The Yarck Hotel',d:'Freelance · Web design, UX/UI, branding',brief:'Designed and built a refreshed website for the Yarck Hotel. The aim was a site that looks better and stays genuinely useful for visitors, while reflecting the pub\'s brand and its understated charm.',live:'https://yarck-hotel.com.au',url:'https://peaceful-leaders-677349.framer.app/'},
  {k:'circa',g:'Client work',t:'Circa',d:'Freelance · Web dev, product lead, UX/UI',brief:'A website that works as an online extension of Circa\'s physical showroom. It needed to feel premium and editorial while guiding visitors towards booking an appointment or requesting a quote. The tricky part was making it feel sophisticated while keeping it easy to maintain for a lean internal team.',live:'https://circacurated.com.au'},
  {k:'penny',g:'Client work',t:'Penny Taylor',d:'Freelance · Web dev, UX/UI, branding',brief:'A web portfolio for a project management consultant, turning her professional identity into a clean, credible online presence.',live:'https://pennytaylor.framer.website'},
  {k:'edge',g:'Arcadian Digital',t:'Edge platform',d:'Arcadian Digital · Product, project lead',brief:'Led the design and rollout of automated website maintenance and security monitoring in Arcadian\'s internal platform. It replaced manual, site-by-site WordPress updates across 40+ client sites with automated testing and deployment, and turned thousands of ignored security warnings into clear, prioritised alerts that each have an owner.',priv:1},
  {k:'ai',g:'Bowens',t:'AI shopping assistant',d:'Bowens · UX, product direction',brief:'Led UX and product direction for enterprise AI shopping assistant initiatives and conversational commerce experiences.',priv:1},
  {k:'hire',g:'Bowens',t:'Hire flow',d:'Bowens · UX/UI, product',brief:'Redesigned how customers hire equipment end to end: the product page, mini cart, checkout and a new hub for managing active hires.',priv:1},
  {k:'nav',g:'Bowens',t:'App navigation',d:'Bowens · Mobile app',brief:'Moved the Bowens app away from a fixed bottom nav towards a model built around a sticky cart call-to-action.',priv:1},
- {k:'colour',g:'Bowens',t:'Brand & UI guidelines',d:'Bowens · Design system',brief:'Refined and expanded the digital brand guidelines, creating more consistent and scalable UI systems.',priv:1},
- {k:'socialite',g:'Side projects',t:'Socialite',d:'Co-founder · Social dining app',brief:'A social dining app I\'m co-founding. Venue logging, foodboards, plans, polls and photo sharing, built with React Native, Expo and Firebase, now running in TestFlight.'}
+ {k:'colour',g:'Bowens',t:'Brand & UI guidelines',d:'Bowens · Design system',brief:'Refined and expanded the digital brand guidelines, creating more consistent and scalable UI systems.',priv:1}
 ];
-const GROUPS=['Client work','Arcadian Digital','Bowens','Side projects'];
+/* Case study images: files live in images/<project>/ with small copies in images/<project>/thumbs/ */
+const IMAGES={
+ circa:[{f:'01.webp',c:'Mobile site'},{f:'02.webp',c:'Research and moodboard'},{f:'03.webp',c:'Print collateral'},{f:'04.webp',c:'Business cards'}],
+ penny:[{f:'01.webp',c:'Desktop homepage'},{f:'02.webp',c:'Project photography'},{f:'03.webp',c:'Contact page'},{f:'04.webp',c:'Mobile about page'},{f:'05.webp',c:'Printed lookbook'},{f:'06.webp',c:'Business cards'}],
+ yarck:[{f:'01.webp',c:'Mobile homepage'},{f:'02.webp',c:'Desktop contact page'},{f:'03.webp',c:'Venue illustration'},{f:'04.webp',c:'Logo'},{f:'05.webp',c:'Food menu'},{f:'06.webp',c:'Street sign menu'},{f:'07.webp',c:'Parma night poster'},{f:'08.webp',c:'Illustration'},{f:'09.webp',c:'Where the fark is Yarck?'}]
+};
+const GROUPS=['Client work','Arcadian Digital','Bowens'];
 const BIN=[
  {n:'fixed_bottom_nav_v1.fig',d:'Figma file',why:'The original Bowens app navigation. Replaced by a sticky cart button. Ask me why.'},
  {n:'idea_parking_lot.txt',d:'Text document',why:'Sample: a feature you killed, and the one-line reason it went.'},
@@ -485,15 +505,15 @@ function VIEW(v){
   status:`${BIN.length} objects`};
  const w=findWork(v.slice(3));
  return{title:w.t,icon:'folder',path:'C:\\Hamish\\Case Studies\\'+w.t,parent:'work',
-  pane:`<div class="panel"><h4>Project Tasks<i></i></h4><div class="pb">${w.live?`<a class="plink" href="${w.live}" target="_blank" rel="noopener">${ic('globe',16)}Visit the live site</a>`:''}<button data-open="chat">${ic('chat',16)}${w.priv?'Request the full case study':'Ask me about it'}</button></div></div>
+  pane:`<div class="panel"><h4>Project Tasks<i></i></h4><div class="pb">${w.live?`<a class="plink" href="${w.url||w.live}" target="_blank" rel="noopener">${ic('globe',16)}Visit the live site</a>`:''}<button data-open="chat">${ic('chat',16)}${w.priv?'Request the full case study':'Ask me about it'}</button></div></div>
    <div class="panel"><h4>Other Places<i></i></h4><div class="pb"><button data-nav="up">${ic('folder',16)}Case Studies</button><button data-open="resume">${ic('doc',16)}My resume</button></div></div>
    <div class="panel"><h4>Details<i></i></h4><div class="pb"><b>${esc(w.t)}</b>${esc(w.d)}</div></div>`,
   files:`<div class="case"><div class="casehead">${ic('folder',48)}<div><h3>${esc(w.t)}</h3><small>${esc(w.d)}</small></div></div>
    <h5 class="grp">The brief</h5><p>${esc(w.brief)}</p>
-   ${w.priv?`<h5 class="grp">Full case study</h5><p>${PRIVATE_NOTE}</p><button class="btn" data-open="chat">${ic('chat',16)}Request it</button>`:`<h5 class="grp">What I did</h5><p><span class="ph">Your role, the key decisions and the trade-offs.</span></p>`}
-   ${w.live?`<p style="margin-top:14px"><a class="btn" href="${w.live}" target="_blank" rel="noopener">${ic('globe',16)}Visit ${esc(w.live.replace('https://',''))}</a></p>`:''}
-   <h5 class="grp">Images</h5><div class="shot">Images coming soon</div></div>`,
-  status:'1 project'};
+   ${w.priv?`<h5 class="grp">Full case study</h5><p>${PRIVATE_NOTE}</p><button class="btn" data-open="chat">${ic('chat',16)}Request it</button>`:''}
+   ${w.live?`<p style="margin-top:14px"><a class="btn" href="${w.url||w.live}" target="_blank" rel="noopener">${ic('globe',16)}Visit ${esc(w.live.replace('https://',''))}</a></p>`:''}
+   ${w.priv?'':'<h5 class="grp">Images</h5>'+(IMAGES[w.k]?`<div class="thumbs">${IMAGES[w.k].map((m,i)=>`<button class="thumb" data-img="${w.k}:${i}" title="${esc(m.c)}"><span><img src="images/${w.k}/thumbs/${m.f}" alt="${esc(m.c)}" loading="lazy"></span><b>${esc(m.f)}</b></button>`).join('')}</div>`:'<div class="shot">Images coming soon</div>')}</div>`,
+  status:IMAGES[w.k]?`${IMAGES[w.k].length} images · Double-click a picture to open it`:'1 project'};
 }
 function explorer(V,back,fwd){
  return menubar('explorer')+`
@@ -634,6 +654,9 @@ const DEFS={
  sketch:{t:'untitled - Sketchpad',i:'paint',w:620,h:460,body:()=>menubar('sketch')+`
   <div class="sk"><div class="swatches" id="sws"></div><div class="canvasbox"><canvas id="cv" width="1000" height="640" aria-label="Drawing canvas"></canvas></div></div>
   <div class="status"><span>Leave me a doodle. (Saving comes later.)</span><button class="btn" data-act="clear">Clear</button></div>`},
+ viewer:{t:'HamishOS Picture Viewer',i:'pic',w:860,h:640,body:()=>`
+  <div class="pv"><div class="pvimg"><img alt=""></div>
+  <div class="pvbar"><button class="tbtn" data-pv="-1" aria-label="Previous image">${ic('back',24)}</button><button class="tbtn" data-pv="1" aria-label="Next image">${ic('fwd2',24)}</button><span class="pvcap"></span></div></div>`},
  exe:{t:'Hamish.exe',i:'exe',w:380,h:190,nores:1,body:()=>`
   <div class="dlg"><div class="row">${ic('warn',34)}<div><b>Hamish.exe is not responding.</b><br>He's probably making a coffee. You can wait, or hire him anyway.</div></div>
   <div class="acts"><button class="btn" data-act="closeme">Wait</button><button class="btn def" data-open="chat" data-act="closeme">Hire him anyway</button></div></div>`}
@@ -757,6 +780,27 @@ function openDrop(span,by){
  d.style.left=(sr.left-wr.left)+'px';d.style.top=(sr.bottom-wr.top)+'px';
  win.appendChild(d);
 }
+
+/* ---------- picture viewer ---------- */
+let pv={k:null,i:0};
+function showImg(k,i){
+ const list=IMAGES[k];if(!list)return;pv={k,i:(i+list.length)%list.length};
+ if(!wins.viewer)open('viewer');else focus('viewer');
+ const el=wins.viewer.el,m=list[pv.i];
+ const img=el.querySelector('.pvimg img');img.src=`images/${k}/${m.f}`;img.alt=m.c;
+ el.querySelector('.pvcap').textContent=`${m.c} · ${pv.i+1} of ${list.length}`;
+ const t=`${m.f} - HamishOS Picture Viewer`;el.querySelector('.tt').textContent=t;wins.viewer.d.t=t;renderTasks('viewer');
+}
+document.addEventListener('dblclick',e=>{const t=e.target.closest('[data-img]');if(t){const[k,i]=t.dataset.img.split(':');showImg(k,+i)}});
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-img]');
+ if(t){t.parentNode.querySelectorAll('.thumb').forEach(x=>x.classList.toggle('sel',x===t));if(coarse){const[k,i]=t.dataset.img.split(':');showImg(k,+i)}}
+ const b=e.target.closest('[data-pv]');if(b)showImg(pv.k,pv.i+ +b.dataset.pv);
+});
+document.addEventListener('keydown',e=>{
+ const t=e.target.closest&&e.target.closest('[data-img]');if(t&&e.key==='Enter'){const[k,i]=t.dataset.img.split(':');showImg(k,+i)}
+ if(wins.viewer&&!wins.viewer.el.classList.contains('inactive')&&!wins.viewer.el.classList.contains('min')){if(e.key==='ArrowRight')showImg(pv.k,pv.i+1);if(e.key==='ArrowLeft')showImg(pv.k,pv.i-1)}
+});
 
 /* ---------- start menu ---------- */
 const menu=$('#menu'),startB=$('#start');
