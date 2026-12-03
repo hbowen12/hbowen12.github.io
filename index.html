@@ -302,6 +302,7 @@ a{color:#0b4fd6}
 <linearGradient id="gYe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff59a"/><stop offset=".5" stop-color="#ffd21c"/><stop offset="1" stop-color="#e8a800"/></linearGradient>
 <linearGradient id="gGrey" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c4ced8"/><stop offset=".35" stop-color="#f7f9fb"/><stop offset="1" stop-color="#9eabb8"/></linearGradient>
 <linearGradient id="gWo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf0cf"/><stop offset="1" stop-color="#ddb06a"/></linearGradient>
+<linearGradient id="gLi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa9ef"/><stop offset=".45" stop-color="#0a66c2"/><stop offset="1" stop-color="#064a8f"/></linearGradient>
 <radialGradient id="gOrb" cx=".38" cy=".3" r=".75"><stop offset="0" stop-color="#b5dcff"/><stop offset=".55" stop-color="#2e74e2"/><stop offset="1" stop-color="#143d98"/></radialGradient>
 <radialGradient id="gGrO" cx=".38" cy=".3" r=".75"><stop offset="0" stop-color="#c3f5a8"/><stop offset=".55" stop-color="#3dab3f"/><stop offset="1" stop-color="#1c6e22"/></radialGradient>
 <radialGradient id="gGyO" cx=".38" cy=".3" r=".75"><stop offset="0" stop-color="#f2f2f2"/><stop offset=".55" stop-color="#a7a7a7"/><stop offset="1" stop-color="#6e6e6e"/></radialGradient>
@@ -424,6 +425,7 @@ views:'<rect x="3" y="5" width="26" height="22" rx="1" fill="url(#gPa)" stroke="
 go:'<rect x="3" y="3" width="26" height="26" rx="3" fill="url(#gGr)" stroke="#1f6e29" stroke-width=".9"/><path d="M4.5 10c5-4 18-4 23 0V5.5a1.5 1.5 0 0 0-1.5-1.5H6a1.5 1.5 0 0 0-1.5 1.5z" fill="#fff" opacity=".35"/><path d="M8 16h14M17 10l6 6-6 6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
 pic:'<rect x="3" y="5" width="26" height="22" rx="1.5" fill="url(#gPa)" stroke="#4a6fb0" stroke-width=".9"/><rect x="6" y="8" width="20" height="14" fill="url(#gBl)"/><path d="M6 22l6-7 4 4 3-3 7 6z" fill="url(#gGr)"/><circle cx="21" cy="12" r="2.2" fill="url(#gYe)"/>',
 fwd2:'<circle cx="16" cy="16" r="13.5" fill="url(#gGrO)" stroke="#1f6e29" stroke-width=".9"/><ellipse cx="16" cy="9" rx="8.5" ry="4.5" fill="#fff" opacity=".4"/><path d="M14 9l7 7-7 7" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+linkedin:'<ellipse cx="16" cy="29.6" rx="11" ry="1.4" fill="url(#gSh)"/><rect x="3" y="2.5" width="26" height="26" rx="5" fill="url(#gLi)" stroke="#06407a" stroke-width=".9"/><path d="M4.5 9.5c5-4.5 18-4.5 23 0V7A3.5 3.5 0 0 0 24 3.5H8A3.5 3.5 0 0 0 4.5 7z" fill="#fff" opacity=".38"/><circle cx="10" cy="9.6" r="2.1" fill="#fff"/><rect x="8.1" y="12.8" width="3.8" height="10.4" rx=".4" fill="#fff"/><path d="M14.3 12.8h3.6v1.5c.8-1.2 2.1-1.8 3.7-1.8 2.9 0 4.3 1.9 4.3 5v5.7h-3.8v-5.2c0-1.5-.6-2.3-1.8-2.3-1.3 0-2.2.9-2.2 2.6v4.9h-3.8z" fill="#fff"/>',
 sun:'<circle cx="16" cy="16" r="7.5" fill="url(#gYe)" stroke="#b07a00" stroke-width=".8"/><circle cx="14" cy="13.5" r="2.5" fill="#fff" opacity=".6"/><g stroke="#ffb400" stroke-width="2.4" stroke-linecap="round"><path d="M16 2v4M16 26v4M2 16h4M26 16h4M6 6l3 3M23 23l3 3M26 6l-3 3M9 23l-3 3"/></g>'
 };
 const ic=(n,s=32)=>`<svg width="${s}" height="${s}" viewBox="0 0 32 32" aria-hidden="true">${ICON[n]||''}</svg>`;
@@ -647,7 +649,7 @@ const DEFS={
  work:{t:'Case Studies',i:'folder',w:740,h:500,nav:'work',body:()=>''},
  bin:{t:'Recycle Bin',i:'bin',w:640,h:420,nav:'bin',body:()=>''},
  chat:{t:'Hamish - Conversation',i:'chat',w:420,h:460,body:()=>menubar('chat')+`
-  <div class="toolbar"><a class="tbtn" href="mailto:${EMAIL}">${ic('chat',18)}Email</a><a class="tbtn" href="${LINKEDIN}" target="_blank" rel="noopener">${ic('globe',18)}LinkedIn</a><a class="tbtn" href="${PORTFOLIO}" target="_blank" rel="noopener">${ic('globe',18)}Portfolio</a></div>
+  <div class="toolbar"><a class="tbtn" href="mailto:${EMAIL}">${ic('chat',18)}Email</a><a class="tbtn" href="${LINKEDIN}" target="_blank" rel="noopener">${ic('linkedin',18)}LinkedIn</a><a class="tbtn" href="${PORTFOLIO}" target="_blank" rel="noopener">${ic('globe',18)}Portfolio</a></div>
   <div class="chatlog" id="log"><p><span class="who">Hamish says:</span>Hey, thanks for stopping by.</p><p><span class="who">Hamish says:</span>Leave me a message here and it'll land in my inbox.</p></div>
   <form class="chatin" id="chatf"><input id="chatmsg" placeholder="Type a message…" autocomplete="off" aria-label="Message"><button class="btn">Send</button></form>
   <div class="status"><span>Messages go straight to Hamish's inbox.</span></div>`},
